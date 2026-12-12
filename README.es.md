@@ -11,7 +11,7 @@
 
 Un plugin de verificación de solo datos para DeepSeek Harness: lee un registro de tramitación de licencias administrativas (la cabecera del solicitante más una fila por cada solicitud), aplica el paquete de reglas versionado que trae (PR-001..PR-007) y enumera solo las diferencias que puede señalar dentro del registro, sin dictamen de cumplimiento ni juicio de responsabilidad.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

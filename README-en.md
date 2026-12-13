@@ -7,7 +7,7 @@
 
 # dsh-permit-report-check
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check an administrative licensing register row by row — you get a list of which row, which column, and what is off; the permit decision stays with the approver.**
 
@@ -324,6 +324,15 @@ No network, no model calls, no file writes: reading, comparison and calendar ari
 - **A finding says the clause text was not obtained.** The rule pack has a citation gate and never invents clause text; when the text is unavailable the finding stays at `warn`/`info` and says so in its `excerpt`. Treat that as a verification gap, not as proof that the material is compliant.
 - **Everything is `warn` or `info`.** By design: this checker makes no legal determination; it reports differences and a human decides what to do with them.
 - **Timestamps look shifted.** All arithmetic is wall-clock work on the input strings; no time-zone conversion is applied.
+
+## What it does not do
+
+- **It does not rule on compliance and does not assign responsibility.** The report lists only the differences it can point to inside the material, together with the basis it cites; it does not decide compliance, assign responsibility, or replace the licensing officer. A wording guard enforces this, and every report carries a disclaimer.
+- **It does not go online, call a model, or upload the material.** All checking happens on this machine (pure ESM, no native code, no network requests, no telemetry); the material never leaves your machine.
+- **It does not modify the source material.** The tool only reads the JSON/YAML text you hand it; the original is never written, moved, or overwritten.
+- **It embeds no deadline in days and never reads the statutory-limit column.** Statutory deadlines run in working days, can be extended by law, and hearing or expert-review time may not count, so `PR-003` compares the decision date only against the due date (`dueAt`) written in the ledger itself; no rule reads the `legalDays` column.
+- **It does not compare the ledger with outside material.** It reads the applicant-materials and outcome columns the ledger itself records; it does not check the service guide, and does not judge whether submitted materials are complete or conform, or whether the decision is lawful.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 7 rules, `PR-001`–`PR-007`; clauses whose text could not be obtained say so in `excerpt` and are marked `derived-from-principle` rather than wrapped as quotations. Input is JSON/YAML ledgers only (header plus `rows[]`): no Excel/Word/PDF, no OCR, input with no recognizable column names is rejected, and every check that could not run is listed in `skipped`.
 
 ## Compatibility
 

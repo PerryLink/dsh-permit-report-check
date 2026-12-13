@@ -323,6 +323,15 @@ Sem rede, sem chamadas ao modelo e sem escrita de arquivos: leitura, comparaçã
 - **Tudo é `warn` ou `info`.** Por projeto: este verificador não faz qualificação legal; ele reporta diferenças e uma pessoa decide o que fazer.
 - **Os horários parecem deslocados.** Toda a aritmética é de relógio de parede sobre as strings de entrada; nenhuma conversão de fuso horário é aplicada.
 
+## O que ele não faz
+
+- **Não dá parecer de conformidade nem atribui responsabilidade.** O relatório apenas enumera as divergências que consegue apontar dentro do material e a base que cita; não decide conformidade, não atribui responsabilidade nem substitui o revisor. Uma proteção de redação força isso, e todo relatório traz aviso de isenção.
+- **Não acessa a rede, não chama modelo nem envia o material.** Toda a verificação acontece na sua máquina (ESM puro, sem código nativo, sem requisições de rede nem telemetria); o material não sai da sua máquina.
+- **Não modifica o material original.** A ferramenta só lê o texto JSON/YAML que você entrega; o original nunca é escrito, movido ou sobrescrito.
+- **Não embute prazos em dias nem lê a coluna de prazo legal.** Prazos legais correm em dias úteis, podem ser prorrogados e o tempo de audiências ou pareceres pode não contar, então `PR-003` compara a data da decisão apenas com o prazo de compromisso (`dueAt`) que o próprio registro declara; nenhuma regra lê a coluna `legalDays`.
+- **Não compara o registro com material externo.** Ele lê as colunas de materiais solicitados e de resultado que o próprio registro anota; não consulta o guia de serviços nem julga se os materiais entregues estão completos ou em conformidade, nem se a decisão é legal.
+- **Suas regras cobrem apenas as cláusulas declaradas no pacote de regras.** Este pacote implementa 7 regras, `PR-001`–`PR-007`; as cláusulas cujo texto não foi obtido dizem isso em `excerpt` e são marcadas `derived-from-principle` em vez de serem apresentadas como citações. Aceita apenas registros JSON/YAML (cabeçalho mais `rows[]`): não lê Excel/Word/PDF nem faz OCR, rejeita a entrada quando não reconhece nenhum nome de coluna e lista em `skipped` cada verificação que não pôde ser executada.
+
 ## Compatibilidade
 
 | Superfície | Estado |

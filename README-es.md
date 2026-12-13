@@ -323,6 +323,15 @@ Sin red, sin llamadas al modelo y sin escritura de archivos: la lectura, la comp
 - **Todo es `warn` o `info`.** Por diseño: este verificador no hace calificaciones legales; reporta diferencias y una persona decide qué hacer.
 - **Las horas parecen desplazadas.** Toda la aritmética es de reloj de pared sobre las cadenas de entrada; no se aplica conversión de zona horaria.
 
+## Lo que no hace
+
+- **No dicta cumplimiento ni atribuye responsabilidad.** El informe solo enumera las divergencias que puede señalar dentro del material y la base que cita; no decide cumplimiento, no atribuye responsabilidad ni sustituye al funcionario que resuelve. Un guardián de redacción lo impone y todo informe incluye el descargo de responsabilidad.
+- **No se conecta a la red, no llama a ningún modelo ni sube el material.** Toda la comprobación ocurre en local (ESM puro, sin código nativo, sin peticiones de red ni telemetría); el material no sale de su máquina.
+- **No modifica el material original.** La herramienta solo lee el texto JSON/YAML que usted entrega; el original nunca se escribe, se mueve ni se sobrescribe.
+- **No incorpora plazos en días ni lee la columna de plazo legal.** Los plazos legales se cuentan en días hábiles, pueden prorrogarse y el tiempo de audiencias o dictámenes puede no computarse, por lo que `PR-003` solo compara la fecha de decisión con el plazo de compromiso (`dueAt`) que el propio registro declara; ninguna regla lee la columna `legalDays`.
+- **No compara el registro con materiales externos.** Lee las columnas de materiales solicitados y de resultado que el propio registro anota; no consulta la guía de trámites ni juzga si los materiales entregados están completos o cumplen, ni si la decisión es lícita.
+- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 7 reglas, `PR-001`–`PR-007`; las cláusulas cuya redacción no se obtuvo lo dicen en `excerpt` y se marcan `derived-from-principle` en vez de presentarse como citas. Solo acepta registros JSON/YAML (cabecera más `rows[]`): no lee Excel/Word/PDF ni hace OCR, rechaza la entrada si no reconoce ningún nombre de columna y lista en `skipped` cada comprobación que no pudo ejecutarse.
+
 ## Compatibilidad
 
 | Superficie | Estado |

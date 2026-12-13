@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-13
+
+### Changed
+
+- README: add an explicit boundary section (`## 它不做什么` / `## What it does not do` / `## Lo que no hace` / `## O que ele não faz` / `## यह क्या नहीं करता`) in all five languages — no compliance verdict or responsibility finding, no network access or model calls, the source material stays read-only, no built-in deadline in days and no rule reads the statutory-limit column, no comparison with outside material, and JSON/YAML ledgers only without OCR. No code/API change.
+
 ## [0.2.20] - 2026-12-13
 
 ### Changed

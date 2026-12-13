@@ -7,7 +7,7 @@
 
 # dsh-permit-report-check
 
-当前版本 `0.2.21`。
+当前版本 `0.2.22`。
 
 **把行政许可办理台账逐行核一遍——输出「哪一行、哪一栏、差什么」的清单，许可决定留给审批人。**
 
@@ -223,8 +223,16 @@ dsh plugin --profile <name> add dsh-permit-report-check
 
 - `PR-001` `conditionField` / `requiredFields` —— 哪一栏触发要求：申请材料栏有值，则要求提交情况栏有值。
 - `PR-003` `notAfterField` —— 与 `dueAt`（承诺办结日）比对；本插件从不按天数推算期限。
-- `PR-004` `values` —— 你的决定结果词表，例如 `[准予, 不予, 不予受理, 终止, 补正后准予]`；出厂为空表示不核对。
-- `PR-005` `conditionValues` —— 标记「已准予」的取值，出厂默认为 `[准予, 准予许可, 通过, 同意, 已办结, 批准]`。
+- `PR-004` `values` —— 你的决定结果词表；出厂为空表示不核对。示例形状：
+
+```yaml
+values: [准予, 不予, 不予受理, 终止, 补正后准予]
+```
+- `PR-005` `conditionValues` —— 标记「已准予」的取值。出厂默认为：
+
+```text
+准予 / 准予许可 / 通过 / 同意 / 已办结 / 批准
+```
 - `PR-006` `fields` —— 必须出现在表头的字段，默认 `[applicant, matter]`；表头还记窗口时可把 `window` 加进来。
 - `PR-007` `field` —— 要求表内唯一的那一栏，默认许可事项栏（`permitType`）。
 

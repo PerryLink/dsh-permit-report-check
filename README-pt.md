@@ -7,6 +7,8 @@
 
 # dsh-permit-report-check
 
+Versão atual `0.2.22`。
+
 **Confira um registro de licenças administrativas linha por linha: você recebe uma lista de qual linha, qual coluna e o que falta; a decisão sobre a licença fica com o aprovador.**
 
 Um plugin de verificação somente de dados para DeepSeek Harness: lê um registro de tramitação de licenças administrativas (o cabeçalho do requerente mais uma linha por pedido), aplica o pacote de regras versionado que acompanha (PR-001..PR-007) e lista apenas as diferenças que consegue apontar dentro do registro, sem parecer de conformidade nem juízo de responsabilidade.

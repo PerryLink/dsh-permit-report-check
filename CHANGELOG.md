@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-13
+
+### Fixed
+
+- Five-language README parity: added the two missing configuration code blocks (PR-004 `values` shape, PR-005 default value set) to the Simplified-Chinese README, and the "current version" line to the Spanish/Portuguese/Hindi READMEs.
+
 ## [0.2.21] - 2026-12-13
 
 ### Changed

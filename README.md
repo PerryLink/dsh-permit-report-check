@@ -7,7 +7,7 @@
 
 # dsh-permit-report-check
 
-当前版本 `0.2.19`。
+当前版本 `0.2.20`。
 
 **把行政许可办理台账逐行核一遍——输出「哪一行、哪一栏、差什么」的清单，许可决定留给审批人。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-permit-report-check
 
 ## 它是什么
 
-![dsh-permit-report-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-demo.gif)
+![dsh-permit-report-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-permit-report-check` 读取一份行政许可办理台账——申请人表头，加每条申请一行——核对这份台账自身的闭环与自洽：申请材料栏列出的每一项是否记录了提交情况、受理日期是否不晚于决定日期、决定日期是否落在受理日期与该台账自己写的承诺办结日之间、决定结果是否取自你配置的取值口径、决定结果表示已办结的记录是否填写了许可证号、表头是否声明了申请人与申请事项、许可事项是否在表内重复登记。
 

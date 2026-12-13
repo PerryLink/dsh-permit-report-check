@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-en-light.webp" width="100%" alt="dsh-permit-report-check: बाईं ओर प्लगइन का नाम, मूल्य की दो पंक्तियाँ और 7 नियम व केवल-पढ़ने की टिप्पणी है; दाईं ओर नमूना रजिस्टर की पंक्ति 1 एक अनुपातिक तिथि-अक्ष पर है — स्वीकृति 2026-03-02 → निर्णय 2026-04-20 → वचनबद्ध पूर्णता 2026-04-30 — जहाँ PR-002 और PR-003 की तिथि-जाँच पास हैं; नीचे की तीन पंक्तियाँ नमूना निष्पादन के वास्तविक परिणाम हैं: PR-001 में submitted items खाली होने से issues[] (warn), PR-004 में values सेट न होने से skipped[], और PR-005 में अनुमति-चिह्न मिला व लाइसेंस संख्या भरी है; PR-002, PR-003, PR-006 और PR-007 बिना किसी अंतर के चले और किसी सूची में नहीं गए; नीचे गिनती error 0 · warn 1 · info 0, issueCount 1, skippedCount 1 है।">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png" width="100%" alt="dsh-permit-report-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में permit_report_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>permit_report_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना प्रशासनिक-लाइसेंस बही (इनलाइन JSON) और आउटपुट में टूल द्वारा वास्तविक रूप से लौटाई गई Markdown जाँच रिपोर्ट: नियम-सेट 2026.1, आँकड़े "त्रुटि 0 · चेतावनी 1 · संदर्भ 0", एक चेतावनी PR-001 ("पंक्ति 1 में requiredItems में 环境影响报告书全本及公众参与说明 दर्ज है पर submittedItems नहीं"), और एक नहीं चली जाँच (PR-004, नियम-पैक में decision का मान-क्षेत्र कॉन्फ़िगर नहीं है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-permit-report-check
 
-वर्तमान संस्करण `0.2.22`।
+वर्तमान संस्करण `0.2.23`।
 
 **प्रशासनिक लाइसेंस रजिस्टर को पंक्ति-दर-पंक्ति जाँचें — आपको यह सूची मिलती है कि कौन-सी पंक्ति, कौन-सा कॉलम और क्या छूटा है; लाइसेंस का निर्णय अनुमोदक के पास ही रहता है।**
 
@@ -375,6 +374,8 @@ pnpm pack                                           # प्रकाशित t
 node samples/quickstart/run.mjs --json
 # => {"tool":"permit_report_check","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":1}
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में और स्क्रीनशॉट `docs/assets/quickstart.png` में है। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से प्रोग्रामेटिक रूप से बनती हैं और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`; पुराना एकल-संस्करण प्रवाह चित्र और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में रहती हैं, जबकि README केवल नया लाइट/डार्क जोड़ा संदर्भित करते हैं।
 

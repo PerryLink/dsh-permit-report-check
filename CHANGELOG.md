@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.23] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `permit_report_check` output on the shipped `samples/quickstart/input/PR-001-unsafe.json` (ruleset 2026.1; 0 error / 1 warn / 0 info; the one warn finding PR-001 with its cited clause; one skipped check PR-004). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines (zh / en / es / pt / hi) synced to 0.2.23. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.22] - 2026-12-13
 
 ### Fixed

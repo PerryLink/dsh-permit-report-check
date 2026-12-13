@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-en-light.webp" width="100%" alt="dsh-permit-report-check: la columna izquierda trae el nombre del plugin, dos líneas de valor y la nota de 7 reglas y solo lectura; el panel derecho sitúa la fila 1 del registro de ejemplo en un eje de fechas proporcional — aceptación 2026-03-02 → decisión 2026-04-20 → plazo prometido 2026-04-30 — con las comprobaciones PR-002 y PR-003 superadas; las tres filas inferiores son los resultados reales de la ejecución de ejemplo: PR-001 entra en issues[] (warn) porque la celda de materiales presentados está vacía, PR-004 entra en skipped[] porque values no está configurado y PR-005 encontró una marca de concesión con su número de licencia; PR-002, PR-003, PR-006 y PR-007 se ejecutaron sin hallazgos y no entran en ninguna lista; el pie cuenta error 0 · warn 1 · info 0, issueCount 1, skippedCount 1.">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-permit-report-check: la llamada permit_report_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>permit_report_check</code> — el registro de licencias administrativas de muestra (JSON en línea) como entrada y el informe Markdown real que devolvió la herramienta como salida: reglas 2026.1, estadísticas «error 0 · aviso 1 · referencia 0», un aviso PR-001 («la fila 1 anota en requiredItems 环境影响报告书全本及公众参与说明 pero carece de submittedItems»), más una comprobación no ejecutada (PR-004, el paquete de reglas no configura el dominio de valores de decision). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-permit-report-check
 
-Versión actual `0.2.22`。
+Versión actual `0.2.23`。
 
 **Revisa un registro de licencias administrativas fila por fila: obtienes una lista de qué fila, qué columna y qué falta; la decisión sobre la licencia queda en manos del aprobador.**
 
@@ -375,6 +374,8 @@ El plugin es **de solo datos**: `src/model.ts` declara la forma de la tabla, el 
 node samples/quickstart/run.mjs --json
 # => {"tool":"permit_report_check","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":1}
 ```
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 La entrada del ejemplo está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y la captura en `docs/assets/quickstart.png`. Las imágenes del README las genera por programa [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y se pueden volver a ejecutar: `python scripts/gen-readme-assets.py`; el diagrama de flujo y las imágenes de demostración antiguos permanecen en `docs/assets/` para enlaces externos, mientras que los README solo referencian el nuevo par claro/oscuro.
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-zh-light.webp" width="100%" alt="dsh-permit-report-check 配图：左列是插件名、两行价值句与「7 条规则 · 只读材料」的说明；右侧把样例台账第 1 行摊在一条按日期比例排布的轴上——受理 2026-03-02 → 决定 2026-04-20 → 承诺办结日 2026-04-30，PR-002 与 PR-003 的日期闭环都通过；下方三行是本次运行的真实去向：PR-001 因已提交材料为空进 issues[]（warn），PR-004 因 values 未配置进 skipped[]，PR-005 命中准予标记且许可证号已填写；跑过未命中的 PR-002、PR-003、PR-006、PR-007 两栏都不进，底部计数 error 0 · warn 1 · info 0、issueCount 1、skippedCount 1。">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png" width="100%" alt="dsh-permit-report-check 真实工具结果卡片：DeepSeek Harness Web UI 中 permit_report_check 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>permit_report_check</code> 工具结果的真实渲染——输入为样例行政许可办理台账（内联 JSON），输出为工具真实返回的 Markdown 核对报告：规则集 2026.1、统计「错误 0 · 提示 1 · 参考 0」，warn 1 条为 PR-001「第 1 行 requiredItems 记了「环境影响报告书全本及公众参与说明」但缺 submittedItems」，另有 1 条检查未执行（PR-004，规则库未配置 decision 的取值口径）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-permit-report-check
 
-当前版本 `0.2.22`。
+当前版本 `0.2.23`。
 
 **把行政许可办理台账逐行核一遍——输出「哪一行、哪一栏、差什么」的清单，许可决定留给审批人。**
 
@@ -373,6 +372,8 @@ pnpm pack                                           # 发布 tarball
 node samples/quickstart/run.mjs --json
 # => {"tool":"permit_report_check","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":1}
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行：`python scripts/gen-readme-assets.py`；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的深浅双版。
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-hero-en-light.webp" width="100%" alt="dsh-permit-report-check: the left column carries the plugin name, two value lines and the note that it ships 7 rules and is read-only; the right panel lifts row 1 of the sample ledger onto a proportional date axis — accepted 2026-03-02 → decided 2026-04-20 → promised due 2026-04-30 — with the PR-002 and PR-003 date checks passing; the three rows below are the real outcomes of the quickstart run: PR-001 enters issues[] (warn) because the submitted-items cell is blank, PR-004 enters skipped[] because values is unset, and PR-005 matched a grant marker with its certificate number filled; PR-002, PR-003, PR-006 and PR-007 ran clean and enter neither list; the footer counts error 0 · warn 1 · info 0, issueCount 1, skippedCount 1.">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-permit-report-check/main/docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png" width="100%" alt="dsh-permit-report-check real tool-result card: the permit_report_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>permit_report_check</code> tool result — the sample administrative-licence ledger (inline JSON) as input and the tool's genuine Markdown check report as output: ruleset 2026.1, statistics "error 0 · warn 1 · info 0", one warn finding PR-001 ("row 1 lists 环境影响报告书全本及公众参与说明 in requiredItems but has no submittedItems"), plus one skipped check (PR-004, the rule pack has no configured decision value domain). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-permit-report-check
 
-Current version `0.2.22`.
+Current version `0.2.23`.
 
 **Check an administrative licensing register row by row — you get a list of which row, which column, and what is off; the permit decision stays with the approver.**
 
@@ -375,6 +374,8 @@ The plugin is **data-only**: `src/model.ts` declares the table shape, the shared
 node samples/quickstart/run.mjs --json
 # => {"tool":"permit_report_check","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":1}
 ```
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-permit-report-check-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 Sample input lives in `samples/quickstart/input/`, the expected output in `samples/quickstart/expected/result.json`, and the screenshot in `docs/assets/quickstart.png`. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) and are safe to re-run: `python scripts/gen-readme-assets.py`; the older single-skin flow diagram and demo images stay in `docs/assets/` for external links, while the READMEs reference only the new light/dark pair.
 

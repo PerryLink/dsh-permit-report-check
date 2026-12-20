@@ -6,7 +6,7 @@
 
 # dsh-permit-report-check
 
-Versión actual `0.2.25`。
+Versión actual `0.2.26`。
 
 **Revisa un registro de licencias administrativas fila por fila: obtienes una lista de qué fila, qué columna y qué falta; la decisión sobre la licencia queda en manos del aprobador.**
 

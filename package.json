@@ -1,6 +1,6 @@
 {
   "name": "dsh-permit-report-check",
-  "version": "0.2.27",
+  "version": "0.2.28",
   "description": "面向行政审批窗口与合规岗的 DeepSeek Harness 纯本地核查插件：按版本化规则库核对行政许可办理台账的申请材料提交记录、受理与决定日期先后、承诺办结日、结果口径、许可证号及重复登记，输出逐行复核差异清单。",
   "type": "module",
   "main": "lib/index.mjs",

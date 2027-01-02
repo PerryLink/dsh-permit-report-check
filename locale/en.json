@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Permit processing check",
-    "description": "Check an administrative licensing register row by row — you get a list of which row, which column, and what is off; the permit decision stays with the approver."
+    "description": "Check an administrative licensing register row by row — you get a list of which row, which column, and what is off; the permit decision stays with the approver.",
+    "detail": "docs/MARKET-en.md"
   }
 }
